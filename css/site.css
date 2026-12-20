@@ -49,15 +49,19 @@ h1, h2, h3 { font-family: var(--ar-head); font-weight: 700; line-height: 1.35; m
 .tabs a[aria-current="page"] { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); }
 
 /* buttons */
-.cta { display: inline-flex; align-items: center; gap: .7rem; background: var(--charcoal); color: #fff; text-decoration: none; font-weight: 600;
-  padding: .8rem 1.4rem; border-radius: var(--radius); font-size: 1.02rem; }
-.cta:hover { background: var(--charcoal-deep); }
-.cta svg { width: 1.3rem; height: 1.3rem; flex: none; color: #e2c48f; }
+/* the interactive walkthrough is the site's one call to action: the gold button, wherever it appears */
+.cta { display: inline-flex; align-items: center; gap: .7rem; background: var(--gold); color: var(--text); text-decoration: none; font-weight: 700;
+  padding: .9rem 1.6rem; border-radius: var(--radius); font-size: 1.08rem; line-height: 1.5; box-shadow: 0 6px 18px rgba(179, 138, 55, .28); }
+.cta:hover { background: var(--charcoal); color: #fff; }
+.cta svg { width: 1.4rem; height: 1.4rem; flex: none; }
+.tabs a.go { background: var(--gold); color: var(--text); font-weight: 650; border-radius: var(--radius); padding-inline: .9rem; margin-inline-start: .4rem; }
+.tabs a.go:hover { background: var(--charcoal); color: #fff; }
+.hero-cta { margin: 1.5rem 0 0; }
 .cta-quiet { display: inline-block; color: var(--text); background: var(--surface); border: 1px solid var(--border); padding: .55rem 1rem; text-decoration: none; border-radius: var(--radius); }
 .cta-quiet:hover { border-color: var(--gold); }
 
 /* home */
-.home-head { padding: clamp(1.75rem, 6vw, 3.75rem) 0 clamp(1.25rem, 4vw, 2rem); }
+.home-head { padding: clamp(1.75rem, 6vw, 3.75rem) 0 clamp(1.25rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; }
 .home-head h1 { font-size: clamp(2rem, 7vw, 3.6rem); font-weight: 700; }
 .home-head h1::after { content: ""; display: block; width: 3.5rem; height: 3px; background: var(--gold); margin-top: .7rem; }
 .home-head p { margin: .7rem 0 0; color: var(--muted); font-size: clamp(1.05rem, 3.2vw, 1.3rem); font-family: var(--ar-head); }
@@ -94,6 +98,8 @@ h1, h2, h3 { font-family: var(--ar-head); font-weight: 700; line-height: 1.35; m
   .mark .logo { height: 2.4rem; }
   .tabs { width: 100%; margin-inline-start: 0; justify-content: space-between; }
   .tabs a { padding: .35rem .35rem .5rem; font-size: .86rem; }
+  .tabs a.go { padding: .3rem .55rem; margin: 0 0 .35rem; }
+  .home-head .cta, .hero-cta .cta { width: 100%; justify-content: center; }
   .tabs .n { display: none; }
 }
 .gallery.uniform img { aspect-ratio: 3 / 4; object-fit: cover; }
